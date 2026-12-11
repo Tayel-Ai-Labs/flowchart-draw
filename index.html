@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated flowchart</title>
+<style>
+  :root {
+    --bg: #fafafa; --ink: #111; --muted: #666; --line: #111; --node: #fff;
+    --accent: #2563eb; --decision: #fff7e6; --decision-line: #d97706;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d0d0f; --ink: #f2f2f2; --muted: #9a9a9a; --line: #e6e6e6; --node: #18181b;
+            --accent: #60a5fa; --decision: #2a1f0a; --decision-line: #f59e0b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { color: var(--muted); margin: 0 0 20px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--ink);
+           background: var(--ink); color: var(--bg); cursor: pointer; }
+  svg { width: 100%; height: auto; display: block; margin-top: 16px; overflow: visible; }
+
+  /* ---- flowchart look ---- */
+  .fc-fill { fill: var(--node); stroke: none; }
+  .fc-outline { fill: none; stroke: var(--line); stroke-width: 1.6; }
+  .fc-diamond .fc-fill { fill: var(--decision); }
+  .fc-diamond .fc-outline { stroke: var(--decision-line); }
+  .fc-pill .fc-fill { fill: var(--ink); }
+  .fc-pill .fc-label { fill: var(--bg); }
+  .fc-label { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .fc-sub { fill: var(--muted); font-size: 11px; font-weight: 400; }
+  .fc-pill .fc-sub { fill: var(--bg); opacity: .75; }
+  .fc-line { fill: none; stroke: var(--line); stroke-width: 1.6; }
+  .fc-arrowhead { fill: var(--line); }
+  .fc-edge-label { fill: var(--muted); font-size: 12px; font-style: italic; opacity: 0;
+                   transition: opacity .3s; }
+
+  /* Nodes start hidden and small; .fc-shown brings them in. */
+  .fc-node { opacity: 0; transform: scale(.85);
+             transition: opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1); }
+  .fc-node .fc-fill, .fc-node .fc-label { opacity: 0; transition: opacity .3s .25s; }
+  .fc-node.fc-shown, .fc-node.fc-shown .fc-fill, .fc-node.fc-shown .fc-label,
+  .fc-edge-label.fc-shown { opacity: 1; }
+  .fc-node.fc-shown { transform: scale(1); }
+
+  /* After drawing: a dot travels each edge (CSS offset-path). */
+  .fc-flow { fill: var(--accent); opacity: 0; }
+  .fc-flow.fc-running { animation: fc-travel 1.6s linear infinite; }
+  @keyframes fc-travel {
+    0%   { offset-distance: 0%;   opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fc-node, .fc-node * { transition: none !important; }
+    .fc-flow { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Animated flowchart</h1>
+  <p>Nodes pop in, borders and connectors draw themselves, arrowheads land when a line arrives, then dots show the flow.</p>
+  <button id="replay">Replay</button>
+  <svg id="chart" viewBox="0 0 640 620" role="img" aria-label="masry-visibility pipeline flowchart"></svg>
+</main>
+<script src="flowchart.js"></script>
+<script>
+  // Which chart: ?chart=masry-skills-eval loads charts/masry-skills-eval.json
+  const name = new URLSearchParams(location.search).get("chart") || "masry-visibility";
+  const svg = document.getElementById("chart");
+  fetch(`charts/${encodeURIComponent(name)}.json`).then((r) => r.json()).then((chart) => {
+    document.querySelector("h1").textContent = chart.title || "Animated flowchart";
+    const ys = chart.nodes.flatMap((n) => [n.y - n.h / 2, n.y + n.h / 2]);
+    svg.setAttribute("viewBox", `-20 ${Math.min(...ys) - 16} 680 ${Math.max(...ys) - Math.min(...ys) + 32}`);
+    // Start only when the chart scrolls into view.
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { drawFlowchart(svg, chart, { step: 450 }); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(svg);
+    document.getElementById("replay").onclick = () => drawFlowchart(svg, chart, { step: 450 });
+  });
+</script>
+</body>
+</html>

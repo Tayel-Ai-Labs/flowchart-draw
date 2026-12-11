@@ -1,0 +1,21 @@
+{
+  "title": "masry-visibility: how a monthly report is made",
+  "nodes": [
+    { "id": "start",   "label": "Question pairs\nEgyptian Arabic + English", "x": 320, "y": 40,  "w": 240, "h": 52, "shape": "pill" },
+    { "id": "ask",     "label": "Ask Claude + web search\nempty folder, 2 samples", "x": 320, "y": 145, "w": 240, "h": 56 },
+    { "id": "match",   "label": "Name in answer?\nany Arabic spelling",  "x": 320, "y": 265, "w": 210, "h": 104, "shape": "diamond" },
+    { "id": "judge",   "label": "Judge\nrecommended or just named?", "x": 150, "y": 395, "w": 220, "h": 56 },
+    { "id": "missing", "label": "Missing\nwho is named instead?", "x": 490, "y": 395, "w": 200, "h": 56 },
+    { "id": "score",   "label": "Score + language gap\nsame question, two languages", "x": 320, "y": 500, "w": 250, "h": 56 },
+    { "id": "report",  "label": "Owner report\nin Egyptian Arabic", "x": 320, "y": 600, "w": 220, "h": 52, "shape": "pill" }
+  ],
+  "edges": [
+    { "from": "start", "to": "ask" },
+    { "from": "ask", "to": "match" },
+    { "from": "match", "to": "judge", "label": "yes", "from_side": "left", "to_side": "top" },
+    { "from": "match", "to": "missing", "label": "no", "from_side": "right", "to_side": "top" },
+    { "from": "judge", "to": "score", "from_side": "bottom", "to_side": "left" },
+    { "from": "missing", "to": "score", "from_side": "bottom", "to_side": "right" },
+    { "from": "score", "to": "report" }
+  ]
+}

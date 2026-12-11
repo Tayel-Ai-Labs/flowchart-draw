@@ -1,0 +1,22 @@
+{
+  "title": "masry-skills: how the eval works",
+  "nodes": [
+    { "id": "start",  "label": "10 real requests\nposts, WhatsApp, letters, Franco", "x": 320, "y": 40, "w": 260, "h": 52, "shape": "pill" },
+    { "id": "base",   "label": "Sonnet, no skill\nbaseline", "x": 160, "y": 150, "w": 200, "h": 56 },
+    { "id": "skill",  "label": "Sonnet + masry-writing\nsame request", "x": 480, "y": 150, "w": 220, "h": 56 },
+    { "id": "shuffle","label": "Shuffle as A / B\ngrader can't tell which", "x": 320, "y": 260, "w": 240, "h": 56 },
+    { "id": "grade",  "label": "Opus grades blind\n33 expectations", "x": 160, "y": 370, "w": 200, "h": 56 },
+    { "id": "regex",  "label": "Regex counts\nMSA words, AI tells, dashes", "x": 480, "y": 370, "w": 230, "h": 56 },
+    { "id": "result", "label": "30 / 33 with the skill\n22 / 33 without", "x": 320, "y": 475, "w": 240, "h": 52, "shape": "pill" }
+  ],
+  "edges": [
+    { "from": "start", "to": "base", "from_side": "bottom", "to_side": "top" },
+    { "from": "start", "to": "skill", "from_side": "bottom", "to_side": "top" },
+    { "from": "base", "to": "shuffle", "from_side": "bottom", "to_side": "left" },
+    { "from": "skill", "to": "shuffle", "from_side": "bottom", "to_side": "right" },
+    { "from": "shuffle", "to": "grade", "from_side": "left", "to_side": "top" },
+    { "from": "shuffle", "to": "regex", "from_side": "right", "to_side": "top" },
+    { "from": "grade", "to": "result", "from_side": "bottom", "to_side": "left" },
+    { "from": "regex", "to": "result", "from_side": "bottom", "to_side": "right" }
+  ]
+}

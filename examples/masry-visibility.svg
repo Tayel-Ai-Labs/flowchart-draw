@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -2 642 644" width="642" height="644" role="img" aria-label="masry-visibility: how a monthly report is made">
+<title>masry-visibility: how a monthly report is made</title>
+<style>
+  :root { --bg:#ffffff; --ink:#111111; --muted:#666666; --node:#ffffff; --accent:#2563eb;
+          --decision:#fff7e6; --decision-line:#d97706; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --ink:#e6edf3; --muted:#8b949e; --node:#161b22; --accent:#58a6ff;
+            --decision:#2a1f0a; --decision-line:#f59e0b; } }
+  .bg { fill: var(--bg); }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans Arabic", sans-serif; }
+  .fill { fill: var(--node); }
+  .outline, .line { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round;
+                    stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--d) cubic-bezier(.65,0,.35,1) forwards; }
+  .diamond .fill { fill: var(--decision); }
+  .diamond .outline { stroke: var(--decision-line); }
+  .pill .fill { fill: var(--ink); }
+  .pill .label { fill: var(--bg); }
+  .label { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .sub { fill: var(--muted); font-size: 11px; font-weight: 400; }
+  .head { fill: var(--ink); }
+  .elabel { fill: var(--muted); font-size: 12px; font-style: italic; }
+  .dot { fill: var(--accent); }
+  .node { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.85);
+          animation: pop .45s cubic-bezier(.34,1.56,.64,1) forwards; }
+  .fade { opacity: 0; animation: fade .3s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { opacity: 1; transform: scale(1); } }
+  @keyframes fade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .node, .fade { opacity: 1; transform: none; animation: none; }
+    .outline, .line { stroke-dashoffset: 0; animation: none; }
+    .dot { display: none; } }
+</style>
+<rect class="bg" x="-6" y="-2" width="642" height="644" rx="12"/>
+<path class="line" d="M 320 66 L 320 117" pathLength="1" style="--d:0.45s;animation-delay:0.27s"/>
+<path class="head fade" d="M 320 117 L 317.0 110.7 L 323.0 110.7 Z" style="animation-delay:0.72s"/>
+<circle class="dot" r="3.5" opacity="0"><animateMotion path="M 320 66 L 320 117" dur="1.6s" begin="5.04s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" begin="5.04s" repeatCount="indefinite"/></circle>
+<path class="line" d="M 320 173 L 320 213" pathLength="1" style="--d:0.45s;animation-delay:0.99s"/>
+<path class="head fade" d="M 320 213 L 317.0 206.7 L 323.0 206.7 Z" style="animation-delay:1.44s"/>
+<circle class="dot" r="3.5" opacity="0"><animateMotion path="M 320 173 L 320 213" dur="1.6s" begin="5.39s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" begin="5.39s" repeatCount="indefinite"/></circle>
+<path class="line" d="M 215 265 L 150 265 L 150 367" pathLength="1" style="--d:0.45s;animation-delay:1.71s"/>
+<path class="head fade" d="M 150 367 L 147.0 360.7 L 153.0 360.7 Z" style="animation-delay:2.16s"/>
+<text class="elabel fade" x="158" y="277.5" style="animation-delay:2.16s">yes</text>
+<circle class="dot" r="3.5" opacity="0"><animateMotion path="M 215 265 L 150 265 L 150 367" dur="1.6s" begin="5.74s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" begin="5.74s" repeatCount="indefinite"/></circle>
+<path class="line" d="M 425 265 L 490 265 L 490 367" pathLength="1" style="--d:0.45s;animation-delay:2.43s"/>
+<path class="head fade" d="M 490 367 L 487.0 360.7 L 493.0 360.7 Z" style="animation-delay:2.88s"/>
+<text class="elabel fade" x="498" y="277.5" style="animation-delay:2.88s">no</text>
+<circle class="dot" r="3.5" opacity="0"><animateMotion path="M 425 265 L 490 265 L 490 367" dur="1.6s" begin="6.09s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" begin="6.09s" repeatCount="indefinite"/></circle>
+<path class="line" d="M 150 423 L 150 500 L 195 500" pathLength="1" style="--d:0.45s;animation-delay:3.15s"/>
+<path class="head fade" d="M 195 500 L 188.7 503.0 L 188.7 497.0 Z" style="animation-delay:3.60s"/>
+<circle class="dot" r="3.5" opacity="0"><animateMotion path="M 150 423 L 150 500 L 195 500" dur="1.6s" begin="5.04s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" begin="5.04s" repeatCount="indefinite"/></circle>
+<path class="line" d="M 490 423 L 490 500 L 445 500" pathLength="1" style="--d:0.45s;animation-delay:3.87s"/>
+<path class="head fade" d="M 445 500 L 451.3 497.0 L 451.3 503.0 Z" style="animation-delay:4.32s"/>
+<circle class="dot" r="3.5" opacity="0"><animateMotion path="M 490 423 L 490 500 L 445 500" dur="1.6s" begin="5.39s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" begin="5.39s" repeatCount="indefinite"/></circle>
+<path class="line" d="M 320 528 L 320 574" pathLength="1" style="--d:0.45s;animation-delay:4.32s"/>
+<path class="head fade" d="M 320 574 L 317.0 567.7 L 323.0 567.7 Z" style="animation-delay:4.77s"/>
+<circle class="dot" r="3.5" opacity="0"><animateMotion path="M 320 528 L 320 574" dur="1.6s" begin="5.74s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" begin="5.74s" repeatCount="indefinite"/></circle>
+<g class="node pill" style="animation-delay:0.00s">
+<path class="fill" d="M 226.0 14.0 H 414.0 A 26.0 26.0 0 0 1 440.0 40.0 V 40.0 A 26.0 26.0 0 0 1 414.0 66.0 H 226.0 A 26.0 26.0 0 0 1 200.0 40.0 V 40.0 A 26.0 26.0 0 0 1 226.0 14.0 Z"/>
+<path class="outline" d="M 226.0 14.0 H 414.0 A 26.0 26.0 0 0 1 440.0 40.0 V 40.0 A 26.0 26.0 0 0 1 414.0 66.0 H 226.0 A 26.0 26.0 0 0 1 200.0 40.0 V 40.0 A 26.0 26.0 0 0 1 226.0 14.0 Z" pathLength="1" style="--d:0.41s;animation-delay:0.00s"/>
+<text class="label" x="320" y="32" text-anchor="middle" dominant-baseline="central">Question pairs</text>
+<text class="label sub" x="320" y="48" text-anchor="middle" dominant-baseline="central">Egyptian Arabic + English</text>
+</g>
+<g class="node box" style="animation-delay:0.72s">
+<path class="fill" d="M 210.0 117.0 H 430.0 A 10 10 0 0 1 440.0 127.0 V 163.0 A 10 10 0 0 1 430.0 173.0 H 210.0 A 10 10 0 0 1 200.0 163.0 V 127.0 A 10 10 0 0 1 210.0 117.0 Z"/>
+<path class="outline" d="M 210.0 117.0 H 430.0 A 10 10 0 0 1 440.0 127.0 V 163.0 A 10 10 0 0 1 430.0 173.0 H 210.0 A 10 10 0 0 1 200.0 163.0 V 127.0 A 10 10 0 0 1 210.0 117.0 Z" pathLength="1" style="--d:0.41s;animation-delay:0.72s"/>
+<text class="label" x="320" y="137" text-anchor="middle" dominant-baseline="central">Ask Claude + web search</text>
+<text class="label sub" x="320" y="153" text-anchor="middle" dominant-baseline="central">empty folder, 2 samples</text>
+</g>
+<g class="node diamond" style="animation-delay:1.44s">
+<path class="fill" d="M 320 213.0 L 425.0 265 L 320 317.0 L 215.0 265 Z"/>
+<path class="outline" d="M 320 213.0 L 425.0 265 L 320 317.0 L 215.0 265 Z" pathLength="1" style="--d:0.41s;animation-delay:1.44s"/>
+<text class="label" x="320" y="257" text-anchor="middle" dominant-baseline="central">Name in answer?</text>
+<text class="label sub" x="320" y="273" text-anchor="middle" dominant-baseline="central">any Arabic spelling</text>
+</g>
+<g class="node box" style="animation-delay:2.16s">
+<path class="fill" d="M 50.0 367.0 H 250.0 A 10 10 0 0 1 260.0 377.0 V 413.0 A 10 10 0 0 1 250.0 423.0 H 50.0 A 10 10 0 0 1 40.0 413.0 V 377.0 A 10 10 0 0 1 50.0 367.0 Z"/>
+<path class="outline" d="M 50.0 367.0 H 250.0 A 10 10 0 0 1 260.0 377.0 V 413.0 A 10 10 0 0 1 250.0 423.0 H 50.0 A 10 10 0 0 1 40.0 413.0 V 377.0 A 10 10 0 0 1 50.0 367.0 Z" pathLength="1" style="--d:0.41s;animation-delay:2.16s"/>
+<text class="label" x="150" y="387" text-anchor="middle" dominant-baseline="central">Judge</text>
+<text class="label sub" x="150" y="403" text-anchor="middle" dominant-baseline="central">recommended or just named?</text>
+</g>
+<g class="node box" style="animation-delay:2.88s">
+<path class="fill" d="M 400.0 367.0 H 580.0 A 10 10 0 0 1 590.0 377.0 V 413.0 A 10 10 0 0 1 580.0 423.0 H 400.0 A 10 10 0 0 1 390.0 413.0 V 377.0 A 10 10 0 0 1 400.0 367.0 Z"/>
+<path class="outline" d="M 400.0 367.0 H 580.0 A 10 10 0 0 1 590.0 377.0 V 413.0 A 10 10 0 0 1 580.0 423.0 H 400.0 A 10 10 0 0 1 390.0 413.0 V 377.0 A 10 10 0 0 1 400.0 367.0 Z" pathLength="1" style="--d:0.41s;animation-delay:2.88s"/>
+<text class="label" x="490" y="387" text-anchor="middle" dominant-baseline="central">Missing</text>
+<text class="label sub" x="490" y="403" text-anchor="middle" dominant-baseline="central">who is named instead?</text>
+</g>
+<g class="node box" style="animation-delay:3.60s">
+<path class="fill" d="M 205.0 472.0 H 435.0 A 10 10 0 0 1 445.0 482.0 V 518.0 A 10 10 0 0 1 435.0 528.0 H 205.0 A 10 10 0 0 1 195.0 518.0 V 482.0 A 10 10 0 0 1 205.0 472.0 Z"/>
+<path class="outline" d="M 205.0 472.0 H 435.0 A 10 10 0 0 1 445.0 482.0 V 518.0 A 10 10 0 0 1 435.0 528.0 H 205.0 A 10 10 0 0 1 195.0 518.0 V 482.0 A 10 10 0 0 1 205.0 472.0 Z" pathLength="1" style="--d:0.41s;animation-delay:3.60s"/>
+<text class="label" x="320" y="492" text-anchor="middle" dominant-baseline="central">Score + language gap</text>
+<text class="label sub" x="320" y="508" text-anchor="middle" dominant-baseline="central">same question, two languages</text>
+</g>
+<g class="node pill" style="animation-delay:4.77s">
+<path class="fill" d="M 236.0 574.0 H 404.0 A 26.0 26.0 0 0 1 430.0 600.0 V 600.0 A 26.0 26.0 0 0 1 404.0 626.0 H 236.0 A 26.0 26.0 0 0 1 210.0 600.0 V 600.0 A 26.0 26.0 0 0 1 236.0 574.0 Z"/>
+<path class="outline" d="M 236.0 574.0 H 404.0 A 26.0 26.0 0 0 1 430.0 600.0 V 600.0 A 26.0 26.0 0 0 1 404.0 626.0 H 236.0 A 26.0 26.0 0 0 1 210.0 600.0 V 600.0 A 26.0 26.0 0 0 1 236.0 574.0 Z" pathLength="1" style="--d:0.41s;animation-delay:4.77s"/>
+<text class="label" x="320" y="592" text-anchor="middle" dominant-baseline="central">Owner report</text>
+<text class="label sub" x="320" y="608" text-anchor="middle" dominant-baseline="central">in Egyptian Arabic</text>
+</g>
+</svg>
